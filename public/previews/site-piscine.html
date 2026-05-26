@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Site Piscine — Exemple de réalisation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* NAGEO — Landing Page Styles */
+:root {
+  --deep: #0A2E4F;
+  --deep-2: #061E36;
+  --cyan: #00B4D8;
+  --cyan-soft: #4FC3F7;
+  --cream: #FAF8F4;
+  --cream-2: #F2EEE5;
+  --sand: #E8C088;
+  --sand-2: #D9A961;
+  --char: #1A1A1A;
+  --muted: #6B6B6B;
+  --line: rgba(10, 46, 79, 0.12);
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  color: var(--char);
+  background: var(--cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Typography utilities */
+.serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; line-height: 1.05; }
+.sans { font-family: var(--sans); }
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--cyan);
+}
+.eyebrow.dark { color: var(--deep); }
+.eyebrow.cream { color: var(--sand); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border 0.25s ease;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary {
+  background: var(--cyan);
+  color: white;
+  box-shadow: 0 8px 24px rgba(0, 180, 216, 0.35);
+}
+.btn-primary:hover { background: #00a3c4; box-shadow: 0 12px 32px rgba(0, 180, 216, 0.5); }
+.btn-ghost {
+  background: transparent;
+  color: white;
+  border-color: rgba(255,255,255,0.4);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.7); }
+.btn-dark {
+  background: var(--deep);
+  color: white;
+}
+.btn-dark:hover { background: var(--deep-2); }
+.btn-outline {
+  background: transparent;
+  color: var(--deep);
+  border-color: var(--deep);
+}
+.btn-outline:hover { background: var(--deep); color: white; }
+
+/* Section */
+section { position: relative; }
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.container-narrow {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* Placeholder image — striped diagonal with caption */
+.ph {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(10, 46, 79, 0.04) 0,
+      rgba(10, 46, 79, 0.04) 14px,
+      rgba(10, 46, 79, 0.08) 14px,
+      rgba(10, 46, 79, 0.08) 28px),
+    linear-gradient(160deg, #d9e7ef 0%, #b8d4e2 50%, #98bccd 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+}
+.ph.dark {
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(255,255,255,0.04) 0,
+      rgba(255,255,255,0.04) 14px,
+      rgba(255,255,255,0.08) 14px,
+      rgba(255,255,255,0.08) 28px),
+    linear-gradient(160deg, #143a5c 0%, #0a2e4f 60%, #061e36 100%);
+}
+.ph.warm {
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(232, 192, 136, 0.1) 0,
+      rgba(232, 192, 136, 0.1) 14px,
+      rgba(232, 192, 136, 0.18) 14px,
+      rgba(232, 192, 136, 0.18) 28px),
+    linear-gradient(160deg, #f2dcb8 0%, #e8c088 60%, #b88a52 100%);
+}
+.ph .ph-tag {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(10,46,79,0.6);
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(4px);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.ph.dark .ph-tag { color: rgba(255,255,255,0.7); background: rgba(0,0,0,0.4); }
+.ph.warm .ph-tag { color: rgba(40, 22, 0, 0.7); background: rgba(255,255,255,0.7); }
+
+/* Caustic light overlay for dark sections */
+.caustic {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(79, 195, 247, 0.25) 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 70%, rgba(0, 180, 216, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(232, 192, 136, 0.1) 0%, transparent 50%);
+  mix-blend-mode: screen;
+  animation: causticFloat 18s ease-in-out infinite;
+}
+@keyframes causticFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-2%, 2%) scale(1.05); }
+}
+
+/* Floating bubbles for backgrounds */
+.bubbles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.6), rgba(79,195,247,0.2));
+  animation: bubbleRise linear infinite;
+  opacity: 0;
+}
+@keyframes bubbleRise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(-100vh) scale(1.1); opacity: 0; }
+}
+
+/* Wave divider */
+.wave-divider {
+  display: block;
+  width: 100%;
+  height: 80px;
+}
+
+/* Navbar */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  padding: 18px 0;
+  transition: all 0.4s ease;
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.nav.solid {
+  background: rgba(250, 248, 244, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: white;
+  text-decoration: none;
+}
+.nav.solid .nav-logo { color: var(--deep); }
+.nav-logo .dot { width: 10px; height: 10px; background: var(--cyan); border-radius: 50%; }
+.nav-links {
+  display: flex; align-items: center; gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: white; }
+.nav.solid .nav-links a { color: var(--char); }
+.nav.solid .nav-links a:hover { color: var(--cyan); }
+.nav-right {
+  display: flex; align-items: center; gap: 16px;
+}
+.nav-tel {
+  display: flex; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+.nav.solid .nav-tel { color: var(--deep); }
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(180deg, #061E36 0%, #0A2E4F 100%);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(79, 195, 247, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(0, 180, 216, 0.3) 0%, transparent 60%),
+    linear-gradient(180deg, #0a2e4f 0%, #061e36 100%);
+}
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.15) 0%, transparent 60%),
+    linear-gradient(180deg, transparent 0%, rgba(6, 30, 54, 0.6) 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 140px 0 80px;
+  width: 100%;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(12px);
+  border-radius: 999px;
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+.hero-badge .pulse {
+  width: 8px; height: 8px;
+  background: #4ade80;
+  border-radius: 50%;
+  position: relative;
+}
+.hero-badge .pulse::after {
+  content: '';
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  background: #4ade80;
+  opacity: 0.4;
+  animation: pulse 2s ease-out infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(48px, 8vw, 112px);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin-bottom: 28px;
+  max-width: 1100px;
+  text-wrap: balance;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 300;
+  background: linear-gradient(90deg, #4FC3F7, #E8C088);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero p.lead {
+  font-size: 19px;
+  font-weight: 300;
+  max-width: 540px;
+  color: rgba(255,255,255,0.78);
+  margin-bottom: 40px;
+  line-height: 1.55;
+}
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.scroll-ind {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+.scroll-ind .line {
+  width: 1px; height: 40px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), transparent);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-ind .line::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 12px;
+  background: white;
+  animation: scrollDown 2.2s ease-in-out infinite;
+}
+@keyframes scrollDown {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(360%); }
+}
+
+/* Stats band */
+.stats {
+  background: var(--deep);
+  color: white;
+  padding: 64px 0;
+  position: relative;
+  overflow: hidden;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+  z-index: 2;
+}
+.stat {
+  padding: 12px 32px;
+  border-left: 1px solid rgba(255,255,255,0.12);
+}
+.stat:first-child { border-left: none; }
+.stat-num {
+  font-family: var(--serif);
+  font-size: 72px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, #ffffff 0%, #4FC3F7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 12px;
+}
+.stat-label {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.4;
+}
+
+/* Pilliers cards */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 32px;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+.section-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  max-width: 720px;
+  text-wrap: balance;
+}
+.section-head .head-aside {
+  max-width: 360px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.pillars {
+  padding: 120px 0;
+  background: var(--cream);
+}
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.pillar {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  isolation: isolate;
+}
+.pillar .ph { position: absolute; inset: 0; transition: transform 0.7s cubic-bezier(.2,.7,.2,1); }
+.pillar:hover .ph { transform: scale(1.05); }
+.pillar::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(6, 30, 54, 0.85) 100%);
+  z-index: 1;
+}
+.pillar-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+}
+.pillar-num {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  opacity: 0.7;
+}
+.pillar-title {
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.pillar-desc {
+  font-size: 14px;
+  opacity: 0.85;
+  margin-bottom: 20px;
+  max-width: 280px;
+}
+.pillar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: white;
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.4);
+  width: fit-content;
+  transition: gap 0.3s, border-color 0.3s;
+}
+.pillar:hover .pillar-link { gap: 14px; border-color: white; }
+
+/* École split */
+.ecole {
+  padding: 120px 0;
+  background: white;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.split-img {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.split-content h2 { margin-bottom: 24px; }
+.split-content > p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 480px;
+  margin-bottom: 40px;
+}
+
+/* Timeline */
+.timeline {
+  display: grid;
+  gap: 0;
+  margin-bottom: 36px;
+}
+.tl-item {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+.tl-item:first-child { border-top: none; }
+.tl-num {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--cyan);
+  font-style: italic;
+  font-weight: 300;
+}
+.tl-info h4 {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--deep);
+  margin-bottom: 4px;
+}
+.tl-info span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.tl-age {
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--cyan);
+  letter-spacing: 0.05em;
+}
+
+.accent-card {
+  background: linear-gradient(135deg, var(--sand) 0%, var(--sand-2) 100%);
+  padding: 24px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  color: var(--deep-2);
+}
+.accent-card-icon {
+  width: 48px; height: 48px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.accent-card h5 { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+.accent-card p { font-size: 13px; opacity: 0.8; }
+
+/* Activités grid */
+.activities {
+  padding: 120px 0;
+  background: var(--cream-2);
+}
+.act-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.act-card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.act-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px rgba(10,46,79,0.1); }
+.act-card-img { position: relative; min-height: 280px; }
+.act-card-body {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.act-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  background: rgba(0, 180, 216, 0.1);
+  padding: 4px 10px;
+  border-radius: 4px;
+  width: fit-content;
+}
+.act-card h3 {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--deep);
+}
+.act-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.act-meta {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.act-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--deep);
+}
+.act-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--deep);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 4px;
+  transition: gap 0.3s;
+}
+.act-link:hover { gap: 12px; color: var(--cyan); }
+
+/* Detente */
+.detente {
+  padding: 120px 0;
+  background: var(--deep-2);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.detente .container { position: relative; z-index: 2; }
+.detente h2 strong, .pillars h2 em {
+  font-style: italic;
+  color: var(--sand);
+}
+.detente-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 56px;
+  align-items: stretch;
+}
+.detente-img {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 540px;
+}
+.detente-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.det-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 28px;
+  backdrop-filter: blur(12px);
+}
+.det-card-head {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 14px;
+}
+.det-card-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: rgba(232, 192, 136, 0.15);
+  color: var(--sand);
+  display: flex; align-items: center; justify-content: center;
+}
+.det-card h3 {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: white;
+}
+.det-card .meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--sand);
+  margin-bottom: 8px;
+}
+.det-card p {
+  color: rgba(255,255,255,0.72);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.det-note {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 16px;
+  font-style: italic;
+}
+
+/* Horaires & Tarifs */
+.horaires {
+  padding: 120px 0;
+  background: white;
+}
+.horaires-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 56px;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--cream-2);
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 28px;
+  width: fit-content;
+}
+.tab {
+  padding: 10px 18px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--muted);
+  transition: all 0.25s;
+}
+.tab.active { background: white; color: var(--deep); box-shadow: 0 2px 8px rgba(10,46,79,0.08); }
+
+.live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(34, 197, 94, 0.1);
+  color: #16a34a;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+.live-status.closed { background: rgba(239, 68, 68, 0.1); color: #dc2626; }
+.live-dot {
+  width: 8px; height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+  animation: pulse-mini 2s infinite;
+}
+@keyframes pulse-mini {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.schedule {
+  display: grid;
+  gap: 8px;
+}
+.sched-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 90px;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 0;
+}
+.sched-day {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--deep);
+}
+.sched-day.today { color: var(--cyan); font-weight: 600; }
+.sched-bar {
+  position: relative;
+  height: 28px;
+  background: var(--cream-2);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.sched-slot {
+  position: absolute;
+  top: 0; bottom: 0;
+  background: linear-gradient(135deg, var(--cyan), var(--cyan-soft));
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: white;
+  font-weight: 500;
+}
+.sched-slot.closed { background: rgba(10,46,79,0.06); }
+.sched-hours {
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--muted);
+  text-align: right;
+}
+.sched-axis {
+  display: grid;
+  grid-template-columns: 110px 1fr 90px;
+  gap: 16px;
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--muted);
+  margin-top: 14px;
+}
+.sched-axis-bar {
+  display: flex;
+  justify-content: space-between;
+}
+
+.tariffs { display: flex; flex-direction: column; gap: 12px; }
+.tariff-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+  transition: all 0.25s;
+}
+.tariff-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+.tariff-card.featured {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: white;
+}
+.tariff-card.featured .tariff-name h4 { color: white; }
+.tariff-card.featured .tariff-name p { color: rgba(255,255,255,0.7); }
+.tariff-card.featured .tariff-price { color: var(--sand); }
+.tariff-name h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--deep);
+  margin-bottom: 4px;
+}
+.tariff-name p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.tariff-price {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--deep);
+  white-space: nowrap;
+  font-weight: 400;
+}
+.tariff-price small {
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+  text-align: right;
+  font-weight: 400;
+}
+.tariff-card.featured .tariff-price small { color: rgba(255,255,255,0.6); }
+
+/* News carousel */
+.news {
+  padding: 120px 0;
+  background: var(--cream);
+}
+.news-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.news-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s;
+}
+.news-card:hover { transform: translateY(-6px); }
+.news-img {
+  position: relative;
+  aspect-ratio: 16/10;
+}
+.news-cat {
+  position: absolute;
+  top: 14px; left: 14px;
+  background: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--deep);
+}
+.news-body { padding: 24px; }
+.news-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.news-card h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--deep);
+  margin-bottom: 12px;
+}
+.news-card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Testimonials */
+.testimonials { padding: 120px 0; background: white; }
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.testi-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.testi-stars { display: flex; gap: 2px; color: var(--sand-2); }
+.testi-quote {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--deep);
+  letter-spacing: -0.01em;
+  flex-grow: 1;
+}
+.testi-author {
+  display: flex; align-items: center; gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.testi-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--deep));
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+}
+.testi-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--deep);
+}
+.testi-role {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Contact */
+.contact {
+  padding: 120px 0;
+  background: var(--cream-2);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+}
+.map {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 520px;
+  background: #c8dde6;
+}
+.map-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-marker {
+  position: absolute;
+  top: 48%; left: 52%;
+  transform: translate(-50%, -100%);
+  z-index: 3;
+}
+.map-marker .pin {
+  width: 48px; height: 48px;
+  background: var(--cyan);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 20px rgba(0,180,216,0.5);
+}
+.map-marker .pin > * { transform: rotate(45deg); color: white; }
+.map-marker .ripple {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translate(-50%, 50%);
+  width: 60px; height: 60px;
+  border: 2px solid var(--cyan);
+  border-radius: 50%;
+  animation: rippleOut 2.4s ease-out infinite;
+}
+@keyframes rippleOut {
+  0% { transform: translate(-50%, 50%) scale(0.5); opacity: 1; }
+  100% { transform: translate(-50%, 50%) scale(2.4); opacity: 0; }
+}
+.map-card {
+  position: absolute;
+  bottom: 20px; left: 20px;
+  background: white;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  z-index: 4;
+}
+.map-card strong { color: var(--deep); display: block; margin-bottom: 2px; }
+.map-card span { color: var(--muted); }
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.contact-info h2 { margin-bottom: 16px; }
+.contact-info > p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--deep);
+  transition: padding 0.25s;
+}
+.info-row:hover { padding-left: 8px; }
+.info-row:last-of-type { border-bottom: 1px solid var(--line); }
+.info-icon {
+  width: 40px; height: 40px;
+  background: white;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--cyan);
+  flex-shrink: 0;
+}
+.info-text {
+  flex-grow: 1;
+}
+.info-text-label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.info-text-value {
+  font-size: 15px;
+  font-weight: 500;
+}
+.info-extras {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.info-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: white;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--deep);
+}
+.socials {
+  display: flex; gap: 10px; margin-top: 20px;
+}
+.social-btn {
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  background: white;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--deep);
+  text-decoration: none;
+  transition: all 0.25s;
+}
+.social-btn:hover { background: var(--cyan); color: white; }
+
+/* FAQ */
+.faq {
+  padding: 120px 0;
+  background: white;
+}
+.faq-list {
+  border-top: 1px solid var(--line);
+  max-width: 900px;
+  margin: 0 auto;
+}
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-q {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--deep);
+  letter-spacing: -0.01em;
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--cyan); }
+.faq-q .chev { transition: transform 0.4s; flex-shrink: 0; }
+.faq-item.open .faq-q .chev { transform: rotate(180deg); color: var(--cyan); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, padding 0.4s ease;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.faq-item.open .faq-a { max-height: 400px; padding: 0 0 24px 0; }
+
+/* Final CTA */
+.final-cta {
+  position: relative;
+  padding: 160px 0;
+  background: var(--deep-2);
+  color: white;
+  overflow: hidden;
+  text-align: center;
+}
+.final-cta-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(0, 180, 216, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 80%, rgba(79, 195, 247, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 20%, rgba(232, 192, 136, 0.2) 0%, transparent 50%),
+    var(--deep-2);
+}
+.final-cta .container { position: relative; z-index: 2; }
+.final-cta h2 {
+  font-family: var(--serif);
+  font-size: clamp(56px, 9vw, 128px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-bottom: 28px;
+}
+.final-cta p {
+  font-size: 19px;
+  color: rgba(255,255,255,0.78);
+  max-width: 540px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+.final-cta .hero-ctas { justify-content: center; }
+
+/* Footer */
+.footer {
+  background: var(--deep-2);
+  color: rgba(255,255,255,0.7);
+  padding: 80px 0 32px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 48px;
+  margin-bottom: 56px;
+}
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 32px;
+  color: white;
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.footer-tagline {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  max-width: 280px;
+}
+.footer-col h5 {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: white;
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col a {
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--cyan); }
+.newsletter-input {
+  display: flex;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.newsletter-input input {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  padding: 12px 14px;
+  color: white;
+  font-size: 13px;
+  font-family: var(--sans);
+  outline: none;
+}
+.newsletter-input input::placeholder { color: rgba(255,255,255,0.4); }
+.newsletter-input button {
+  padding: 12px 16px;
+  background: var(--cyan);
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-bottom-links { display: flex; gap: 24px; }
+.footer-bottom-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 12px; }
+.footer-bottom-links a:hover { color: white; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 0; }
+  .pillars-grid { grid-template-columns: 1fr; }
+  .split, .horaires-grid, .contact-grid, .detente-grid { grid-template-columns: 1fr; gap: 40px; }
+  .act-grid, .news-track, .testi-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+}
+@media (max-width: 640px) {
+  .container, .container-narrow { padding: 0 20px; }
+  .pillars, .ecole, .activities, .detente, .horaires, .news, .testimonials, .contact, .faq { padding: 80px 0; }
+  .final-cta { padding: 100px 0; }
+  .act-card { grid-template-columns: 1fr; }
+  .act-card-img { min-height: 200px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .stat-num { font-size: 56px; }
+  .nav-tel { display: none; }
+}
+
+/* ===== MOBILE EXTRA (≤ 480px) ===== */
+@media (max-width: 480px) {
+  .hero { padding: 100px 0 80px; }
+  .hero h1 { font-size: clamp(36px, 10vw, 56px); }
+  .hero p.lead { font-size: 15px; }
+  .hero-ctas { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .section-head h2 { font-size: clamp(28px, 8vw, 42px); }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stat-num { font-size: 44px; }
+  .tariff-card { flex-direction: column; gap: 12px; align-items: flex-start; }
+  .tariff-price { font-size: 20px; }
+  .tariff-price small { text-align: left; }
+  .horaires { padding: 60px 0; }
+  .horaires-grid { grid-template-columns: 1fr; gap: 24px; }
+  .schedule { padding: 20px; }
+  .final-cta h2 { font-size: clamp(36px, 10vw, 56px); }
+  .final-cta { padding: 80px 0; }
+  .footer-col h5 { font-size: 14px; }
+  .pillars, .ecole, .activities, .detente, .news, .testimonials, .contact, .faq { padding: 60px 0; }
+  .container, .container-narrow { padding: 0 16px; }
+  .btn { padding: 12px 20px; font-size: 14px; }
+  .tl-item { gap: 12px; }
+  .accent-card { padding: 20px; }
+  .horaires-tabs { flex-wrap: wrap; gap: 6px; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="/previews/vendor/react.min.js"></script>
+<script src="/previews/vendor/react-dom.min.js"></script>
+<script src="/previews/vendor/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+// SITE PISCINE — Sections part 1: Nav, Hero, Stats, Pillars, École
+const { useState, useEffect, useRef } = React;
+
+// ===== Icons (inline SVG, no external deps) =====
+const Icon = ({ d, size = 18, stroke = 2, fill = "none" }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke="currentColor" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round">
+    {typeof d === 'string' ? <path d={d} /> : d}
+  </svg>
+);
+
+const Icons = {
+  waves: <><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></>,
+  activity: <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>,
+  flame: <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>,
+  clock: <><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>,
+  mapPin: <><path d="M20 10c0 7-8 13-8 13s-8-6-8-13a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></>,
+  phone: <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>,
+  mail: <><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></>,
+  users: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></>,
+  star: <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>,
+  chevron: <polyline points="6 9 12 15 18 9"/>,
+  arrow: <><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></>,
+  parking: <><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></>,
+  accessible: <><circle cx="12" cy="4" r="2"/><path d="M19 13v-2a7 7 0 1 0-14 0v2"/><path d="M12 6v15"/><path d="m9 21 3-6 3 6"/></>,
+  facebook: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>,
+  instagram: <><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></>,
+  swim: <><path d="M2 12h2"/><path d="M20 12h2"/><circle cx="6.5" cy="7" r="2.5"/><path d="M14 12c0-2 .5-3 2-3M9 12c0-1 .5-2 2-2"/><path d="M2 18c1.5-1.5 3-1 4 0 1.5 1.5 3 1 4 0 1.5-1.5 3-1 4 0 1.5 1.5 3 1 4 0"/></>,
+  bike: <><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M6 15 9 6h3l3 9"/><path d="M14 6h3"/></>,
+  dumbbell: <><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></>,
+  spa: <path d="M12 2c2 4 6 5 6 10a6 6 0 0 1-12 0c0-5 4-6 6-10z"/>,
+  thermometer: <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>,
+  user: <><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></>,
+  calendar: <><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></>,
+  scroll: <><path d="m18 9-6 6-6-6"/></>,
+};
+
+const Ic = ({ name, size, stroke }) => <Icon d={Icons[name]} size={size} stroke={stroke} />;
+
+// ===== Navbar =====
+function Navbar() {
+  const [solid, setSolid] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setSolid(window.scrollY > 60);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  return (
+    <nav className={`nav ${solid ? 'solid' : ''}`}>
+      <div className="container nav-inner">
+        <a href="#" className="nav-logo">
+          <span className="dot"></span>
+          Site Piscine
+        </a>
+        <ul className="nav-links">
+          <li><a href="#piliers">La Piscine</a></li>
+          <li><a href="#activites">Activités</a></li>
+          <li><a href="#horaires">Planning</a></li>
+          <li><a href="#horaires">Tarifs</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div className="nav-right">
+          <a href="tel:0123456789" className="nav-tel">
+            <Ic name="phone" size={14} />
+            01 23 45 67 89
+          </a>
+          <a href="#contact" className="btn btn-primary" style={{padding: '10px 18px', fontSize: 13}}>
+            Réserver un cours
+          </a>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+// ===== Bubbles =====
+function Bubbles({ count = 14 }) {
+  const bubbles = Array.from({ length: count }).map((_, i) => {
+    const size = 6 + Math.random() * 22;
+    return {
+      key: i,
+      style: {
+        width: size, height: size,
+        left: `${Math.random() * 100}%`,
+        bottom: `-${Math.random() * 30}px`,
+        animationDuration: `${10 + Math.random() * 14}s`,
+        animationDelay: `${Math.random() * 8}s`,
+      }
+    };
+  });
+  return (
+    <div className="bubbles" aria-hidden="true">
+      {bubbles.map(b => <div key={b.key} className="bubble" style={b.style}></div>)}
+    </div>
+  );
+}
+
+// ===== Hero =====
+function Hero({ heroTitle, heroSubtitle } = {}) {
+  return (
+    <section className="hero">
+      <div className="hero-bg">
+        <Bubbles count={20} />
+        <div className="caustic"></div>
+        {/* Subtle wave SVG layered */}
+        <svg style={{position:'absolute', bottom:0, left:0, right:0, width:'100%', height:140, opacity:0.4}} viewBox="0 0 1440 140" preserveAspectRatio="none">
+          <path fill="rgba(79, 195, 247, 0.15)" d="M0,80 C240,140 480,40 720,80 C960,120 1200,60 1440,90 L1440,140 L0,140 Z"/>
+          <path fill="rgba(0, 180, 216, 0.2)" d="M0,100 C240,60 480,140 720,100 C960,80 1200,130 1440,110 L1440,140 L0,140 Z"/>
+        </svg>
+      </div>
+      <div className="hero-content container">
+        <div className="hero-badge reveal in">
+          <span className="pulse"></span>
+          <span>Ouvert aujourd'hui · 14h30 — 18h00</span>
+        </div>
+        <h1 className="reveal in">
+          {heroTitle ? (
+            (() => {
+              const parts = heroTitle.split(' ');
+              const half = Math.ceil(parts.length / 2);
+              return <>{parts.slice(0, half).join(' ')}<br/><em>{parts.slice(half).join(' ')}</em></>;
+            })()
+          ) : (
+            <>Plongez dans une<br/><em>nouvelle énergie.</em></>
+          )}
+        </h1>
+        <p className="lead reveal in">
+          {heroSubtitle || "Complexe aquatique d'Aqua-Ville. Nager, bouger, se ressourcer — 7 jours sur 7, dans un lieu pensé pour le plaisir comme pour la performance."}
+        </p>
+        <div className="hero-ctas reveal in">
+          <a href="#piliers" className="btn btn-primary">
+            Découvrir nos activités <Ic name="arrow" size={16} />
+          </a>
+          <a href="#horaires" className="btn btn-ghost">Voir les horaires</a>
+        </div>
+      </div>
+      <div className="scroll-ind">
+        <span>Scroll</span>
+        <div className="line"></div>
+      </div>
+    </section>
+  );
+}
+
+// ===== Animated number =====
+function CountUp({ to, suffix = '', duration = 1600 }) {
+  const [val, setVal] = useState(0);
+  const ref = useRef(null);
+  useEffect(() => {
+    const obs = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        const start = performance.now();
+        const tick = (t) => {
+          const p = Math.min((t - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          setVal(Math.round(to * eased));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        obs.disconnect();
+      }
+    }, { threshold: 0.4 });
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, [to]);
+  return <span ref={ref}>{val}{suffix}</span>;
+}
+
+// ===== Stats =====
+function Stats() {
+  return (
+    <section className="stats">
+      <div className="caustic"></div>
+      <div className="container">
+        <div className="stats-grid reveal">
+          <div className="stat">
+            <div className="stat-num">25<span style={{fontSize: '0.5em', opacity: 0.7}}>m</span></div>
+            <div className="stat-label">Bassin sportif<br/>4 lignes d'eau</div>
+          </div>
+          <div className="stat">
+            <div className="stat-num">7<span style={{fontSize: '0.5em', opacity: 0.7}}>/7</span></div>
+            <div className="stat-label">Ouvert toute<br/>la semaine</div>
+          </div>
+          <div className="stat">
+            <div className="stat-num">+<CountUp to={10} /></div>
+            <div className="stat-label">Activités encadrées<br/>par nos coachs</div>
+          </div>
+          <div className="stat">
+            <div className="stat-num" style={{fontSize: 48, fontStyle: 'italic'}}>Tous niveaux</div>
+            <div className="stat-label">De 4 ans aux seniors,<br/>débutants comme confirmés</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ===== Pillars =====
+function Pillars() {
+  const pillars = [
+    {
+      num: "01",
+      title: "Nager",
+      desc: "Bassins sportif & ludique. Lignes d'eau, pataugeoire, espace libre — chacun trouve son couloir.",
+      tag: "BASSIN_25M.PHOTO",
+      tone: ""
+    },
+    {
+      num: "02",
+      title: "Bouger",
+      desc: "Aquagym, Aquabike, cours collectifs. L'eau démultiplie l'effort, pas la fatigue.",
+      tag: "AQUABIKE.PHOTO",
+      tone: ""
+    },
+    {
+      num: "03",
+      title: "Se ressourcer",
+      desc: "Sauna, hammam, salle de repos. Une parenthèse sensorielle après l'effort.",
+      tag: "HAMMAM.PHOTO",
+      tone: "warm"
+    },
+  ];
+  return (
+    <section className="pillars" id="piliers">
+      <div className="container">
+        <div className="section-head reveal">
+          <div>
+            <div className="eyebrow dark" style={{marginBottom: 16}}>L'expérience Site Piscine</div>
+            <h2>Trois manières de <em>vivre</em> l'eau, sous un même toit.</h2>
+          </div>
+          <div className="head-aside">
+            Ce site n'est pas qu'une piscine. C'est un lieu pensé comme un parcours — où l'on peut nager le matin,
+            transpirer à midi et se relâcher en fin de journée.
+          </div>
+        </div>
+        <div className="pillars-grid">
+          {pillars.map(p => (
+            <div className="pillar reveal" key={p.num}>
+              <div className={`ph ${p.tone}`}>
+                <span className="ph-tag">{p.tag}</span>
+              </div>
+              <div className="pillar-content">
+                <div className="pillar-num">— {p.num}</div>
+                <div>
+                  <h3 className="pillar-title">{p.title}</h3>
+                  <p className="pillar-desc">{p.desc}</p>
+                  <a href="#" className="pillar-link">
+                    Découvrir <Ic name="arrow" size={14} />
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ===== École de natation =====
+function Ecole() {
+  const levels = [
+    { n: "I", title: "Initiation", age: "4 — 6 ans", desc: "Familiarisation, jeux d'eau, premières flottaisons." },
+    { n: "II", title: "Apprentissage", age: "6 — 9 ans", desc: "Brasse, dos, premières longueurs en autonomie." },
+    { n: "III", title: "Perfectionnement", age: "9 — 12 ans", desc: "Crawl, papillon, virages, endurance." },
+    { n: "IV", title: "École de natation", age: "12 ans +", desc: "Préparation compétition et nage longue distance." },
+  ];
+  return (
+    <section className="ecole">
+      <div className="container">
+        <div className="split">
+          <div className="split-img reveal">
+            <div className="ph">
+              <span className="ph-tag">ENFANT_COURS_NATATION.PHOTO</span>
+            </div>
+          </div>
+          <div className="split-content reveal">
+            <div className="eyebrow dark" style={{marginBottom: 16}}>École de natation</div>
+            <h2 className="serif">Quatre paliers, <em style={{color: 'var(--cyan)', fontStyle: 'italic'}}>une rivière</em> de progrès.</h2>
+            <p>
+              Nos maîtres-nageurs accompagnent enfants et adultes du tout premier contact avec l'eau
+              jusqu'aux nages techniques. Petits groupes, pédagogie bienveillante, progression mesurée.
+            </p>
+            <div className="timeline">
+              {levels.map(l => (
+                <div className="tl-item" key={l.n}>
+                  <div className="tl-num">{l.n}</div>
+                  <div className="tl-info">
+                    <h4>{l.title} <span className="tl-age" style={{marginLeft: 8}}>{l.age}</span></h4>
+                    <span>{l.desc}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="accent-card">
+              <div className="accent-card-icon">
+                <Ic name="user" size={22} />
+              </div>
+              <div>
+                <h5>Cours particuliers disponibles</h5>
+                <p>Adultes, ados, perfectionnement adulte. Sur demande.</p>
+              </div>
+            </div>
+            <a href="#contact" className="btn btn-dark">
+              Inscrire mon enfant <Ic name="arrow" size={16} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+window.NageoPart1 = { Navbar, Hero, Stats, Pillars, Ecole, Ic, Bubbles };
+
+// SITE PISCINE — Sections part 2: Activités, Détente, Horaires/Tarifs, News
+const { useState: useState2 } = React;
+const Ic2 = window.NageoPart1.Ic;
+
+// ===== Activités aquatiques =====
+function Activites() {
+  const acts = [
+    {
+      title: "Aquagym",
+      tag: "AQUAGYM.PHOTO",
+      desc: "Renforcement musculaire et cardio en douceur. L'eau porte, l'eau résiste — vous gagnez sans souffrir.",
+      meta: [{i: 'clock', t: '45 min'}, {i: 'users', t: 'Tous niveaux'}, {i: 'activity', t: 'Cardio + tonus'}],
+      pill: "Sans savoir nager",
+    },
+    {
+      title: "Aquabike",
+      tag: "AQUABIKE.PHOTO",
+      desc: "Vélo immergé jusqu'à la taille. Brûle 600 kcal/heure, sans impact articulaire. Effet drainant garanti.",
+      meta: [{i: 'clock', t: '40 min'}, {i: 'users', t: 'Adultes'}, {i: 'activity', t: 'Brûle-graisse'}],
+      pill: "Sans savoir nager",
+    },
+    {
+      title: "Bébés nageurs",
+      tag: "BEBE_NAGEUR.PHOTO",
+      desc: "Éveil aquatique en douceur, accompagné d'un parent. Découverte sensorielle dès 6 mois.",
+      meta: [{i: 'clock', t: '30 min'}, {i: 'users', t: '6 mois — 4 ans'}, {i: 'activity', t: 'Avec parent'}],
+      pill: "Eau à 32°C",
+    },
+    {
+      title: "Aquaforme seniors",
+      tag: "AQUAFORME.PHOTO",
+      desc: "Mobilité, équilibre, lien social. Pensé pour entretenir la souplesse et la confiance dans l'eau.",
+      meta: [{i: 'clock', t: '50 min'}, {i: 'users', t: '60 ans +'}, {i: 'activity', t: 'Doux'}],
+      pill: "Adapté",
+    },
+  ];
+  return (
+    <section className="activities" id="activites">
+      <div className="container">
+        <div className="section-head reveal">
+          <div>
+            <div className="eyebrow dark" style={{marginBottom: 16}}>Activités aquatiques</div>
+            <h2>L'effort qui n'a <em style={{color: 'var(--cyan)', fontStyle: 'italic'}}>pas le goût</em> de l'effort.</h2>
+          </div>
+          <div className="head-aside">
+            Encadrés par des coachs diplômés. Inscriptions à la séance ou par carnet — selon votre rythme.
+          </div>
+        </div>
+        <div className="act-grid">
+          {acts.map((a, i) => (
+            <div className="act-card reveal" key={i}>
+              <div className="act-card-img">
+                <div className="ph"><span className="ph-tag">{a.tag}</span></div>
+              </div>
+              <div className="act-card-body">
+                <span className="act-tag">{a.pill}</span>
+                <h3>{a.title}</h3>
+                <p>{a.desc}</p>
+                <div className="act-meta">
+                  {a.meta.map((m, j) => (
+                    <div className="act-meta-item" key={j}>
+                      <Ic2 name={m.i} size={14} stroke={1.8} /> {m.t}
+                    </div>
+                  ))}
+                </div>
+                <a href="#horaires" className="act-link">
+                  Voir les créneaux <Ic2 name="arrow" size={14} />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ===== Espace Détente =====
+function Detente() {
+  return (
+    <section className="detente">
+      <div className="caustic"></div>
+      <div className="container">
+        <div className="section-head reveal" style={{color: 'white'}}>
+          <div>
+            <div className="eyebrow cream" style={{marginBottom: 16}}>Espace détente</div>
+            <h2 style={{color: 'white'}}>Le silence, <strong style={{color: 'var(--sand)', fontStyle: 'italic'}}>la chaleur</strong>, le souffle.</h2>
+          </div>
+          <div className="head-aside" style={{color: 'rgba(255,255,255,0.6)'}}>
+            Un espace feutré, à l'écart du bassin. Pour récupérer après l'effort, ou simplement décrocher.
+          </div>
+        </div>
+        <div className="detente-grid">
+          <div className="detente-img reveal">
+            <div className="ph warm">
+              <span className="ph-tag">HAMMAM_VAPEUR.PHOTO</span>
+            </div>
+          </div>
+          <div className="detente-cards reveal">
+            <div className="det-card">
+              <div className="det-card-head">
+                <div className="det-card-icon"><Ic2 name="thermometer" size={22} /></div>
+                <h3>Sauna</h3>
+              </div>
+              <div className="meta">80 — 100°C · CHALEUR SÈCHE</div>
+              <p>
+                Récupération musculaire, élimination des toxines, sommeil profond.
+                Le geste finlandais, en plein cœur de l'Aube.
+              </p>
+            </div>
+            <div className="det-card">
+              <div className="det-card-head">
+                <div className="det-card-icon"><Ic2 name="spa" size={22} /></div>
+                <h3>Hammam</h3>
+              </div>
+              <div className="meta">45°C · 100% HUMIDITÉ · PURIFICATION</div>
+              <p>
+                Vapeur eucalyptus, peau régénérée, voies respiratoires apaisées.
+                Tradition orientale, rituel hebdomadaire.
+              </p>
+            </div>
+            <div className="det-note">
+              Réservé aux 16 ans et plus · Déconseillé aux femmes enceintes et aux personnes cardiaques.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ===== Horaires & Tarifs =====
+function HorairesTarifs() {
+  const [tab, setTab] = useState2('scolaire');
+  const today = new Date().getDay(); // 0=dim
+  const dayMap = [6, 0, 1, 2, 3, 4, 5]; // shift so Mon=0
+
+  const schedules = {
+    scolaire: [
+      { day: 'Lundi', slots: [[12, 13.5], [16.5, 19.5]], hours: '12:00-13:30 · 16:30-19:30' },
+      { day: 'Mardi', slots: [[12, 13.5], [16.5, 19.5]], hours: '12:00-13:30 · 16:30-19:30' },
+      { day: 'Mercredi', slots: [[10, 13], [14, 19]], hours: '10:00-13:00 · 14:00-19:00' },
+      { day: 'Jeudi', slots: [[12, 13.5], [16.5, 19.5]], hours: '12:00-13:30 · 16:30-19:30' },
+      { day: 'Vendredi', slots: [[12, 13.5], [16.5, 21]], hours: '12:00-13:30 · 16:30-21:00' },
+      { day: 'Samedi', slots: [[10, 13], [14, 18]], hours: '10:00-13:00 · 14:00-18:00' },
+      { day: 'Dimanche', slots: [[9, 13]], hours: '09:00-13:00' },
+    ],
+    vacances: [
+      { day: 'Lundi', slots: [[10, 13], [14, 19]], hours: '10:00-13:00 · 14:00-19:00' },
+      { day: 'Mardi', slots: [[10, 13], [14, 19]], hours: '10:00-13:00 · 14:00-19:00' },
+      { day: 'Mercredi', slots: [[10, 13], [14, 19]], hours: '10:00-13:00 · 14:00-19:00' },
+      { day: 'Jeudi', slots: [[10, 13], [14, 19]], hours: '10:00-13:00 · 14:00-19:00' },
+      { day: 'Vendredi', slots: [[10, 13], [14, 21]], hours: '10:00-13:00 · 14:00-21:00' },
+      { day: 'Samedi', slots: [[10, 18]], hours: '10:00-18:00' },
+      { day: 'Dimanche', slots: [[9, 13]], hours: '09:00-13:00' },
+    ],
+    ete: [
+      { day: 'Lundi', slots: [[10, 20]], hours: '10:00-20:00' },
+      { day: 'Mardi', slots: [[10, 20]], hours: '10:00-20:00' },
+      { day: 'Mercredi', slots: [[10, 20]], hours: '10:00-20:00' },
+      { day: 'Jeudi', slots: [[10, 20]], hours: '10:00-20:00' },
+      { day: 'Vendredi', slots: [[10, 21]], hours: '10:00-21:00' },
+      { day: 'Samedi', slots: [[10, 19]], hours: '10:00-19:00' },
+      { day: 'Dimanche', slots: [[9, 13]], hours: '09:00-13:00' },
+    ],
+  };
+
+  const tariffs = [
+    { name: 'Entrée unitaire', sub: 'Adulte / Enfant', adult: '5,00€', child: '3,00€' },
+    { name: 'Carnet 10 entrées', sub: 'Économisez 10%', adult: '45€', child: '27€' },
+    { name: 'Pass Sauna + Hammam + Piscine', sub: 'L\'expérience complète', adult: '10,00€', child: '90€/10', featured: true },
+    { name: 'Carte trimestrielle', sub: 'Accès illimité 3 mois', adult: '120€', child: '180€' },
+  ];
+
+  return (
+    <section className="horaires" id="horaires">
+      <div className="container">
+        <div className="section-head reveal">
+          <div>
+            <div className="eyebrow dark" style={{marginBottom: 16}}>Horaires & Tarifs</div>
+            <h2>Trouvez votre <em style={{color: 'var(--cyan)', fontStyle: 'italic'}}>créneau</em>, choisissez votre <em style={{color: 'var(--sand-2)', fontStyle: 'italic'}}>formule</em>.</h2>
+          </div>
+        </div>
+        <div className="horaires-grid">
+          <div className="reveal">
+            <div className="tabs">
+              <button className={`tab ${tab === 'scolaire' ? 'active' : ''}`} onClick={() => setTab('scolaire')}>Période scolaire</button>
+              <button className={`tab ${tab === 'vacances' ? 'active' : ''}`} onClick={() => setTab('vacances')}>Vacances</button>
+              <button className={`tab ${tab === 'ete' ? 'active' : ''}`} onClick={() => setTab('ete')}>Été</button>
+            </div>
+            <div className="live-status">
+              <span className="live-dot"></span>
+              Ouvert maintenant · Ferme dans 1h 27min
+            </div>
+            <div className="schedule">
+              {schedules[tab].map((s, i) => {
+                const isToday = i === dayMap[today];
+                return (
+                  <div className="sched-row" key={i}>
+                    <div className={`sched-day ${isToday ? 'today' : ''}`}>{s.day}</div>
+                    <div className="sched-bar">
+                      {s.slots.map((slot, j) => {
+                        const left = ((slot[0] - 6) / 16) * 100;
+                        const width = ((slot[1] - slot[0]) / 16) * 100;
+                        return (
+                          <div key={j} className="sched-slot" style={{left: `${left}%`, width: `${width}%`}}></div>
+                        );
+                      })}
+                    </div>
+                    <div className="sched-hours">{s.hours}</div>
+                  </div>
+                );
+              })}
+              <div className="sched-axis">
+                <span></span>
+                <div className="sched-axis-bar">
+                  <span>06h</span><span>10h</span><span>14h</span><span>18h</span><span>22h</span>
+                </div>
+                <span></span>
+              </div>
+            </div>
+          </div>
+          <div className="reveal">
+            <div className="tariffs">
+              {tariffs.map((t, i) => (
+                <div className={`tariff-card ${t.featured ? 'featured' : ''}`} key={i}>
+                  <div className="tariff-name">
+                    <h4>{t.name}</h4>
+                    <p>{t.sub}</p>
+                  </div>
+                  <div className="tariff-price">
+                    {t.adult}
+                    <small>{t.child}</small>
+                  </div>
+                </div>
+              ))}
+              <button className="btn btn-outline" style={{marginTop: 12, alignSelf: 'flex-start'}}>
+                Voir tous les tarifs activités <Ic2 name="chevron" size={14} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ===== News =====
+function News() {
+  const items = [
+    { cat: 'Stages', date: '15 → 19 AVRIL 2026', title: 'Stage vacances enfants', desc: 'Cinq matinées pour progresser, jouer et plonger. 6 — 12 ans.', tag: 'STAGE_ENFANTS.PHOTO' },
+    { cat: 'Événement', date: 'SAMEDI 24 MAI', title: 'Nuit de la natation', desc: 'Bassin éclairé, ambiance feutrée, nage libre jusqu\'à minuit.', tag: 'NUIT_BASSIN.PHOTO' },
+    { cat: 'Nouveauté', date: 'DEPUIS MARS 2026', title: 'Nouveau cours d\'Aqua-fitness', desc: 'Une heure intensive mêlant aquabike et renforcement. Tous les jeudis 18h.', tag: 'AQUAFITNESS.PHOTO' },
+  ];
+  return (
+    <section className="news">
+      <div className="container">
+        <div className="section-head reveal">
+          <div>
+            <div className="eyebrow dark" style={{marginBottom: 16}}>Actualités · Stages</div>
+            <h2>La <em style={{color: 'var(--cyan)', fontStyle: 'italic'}}>vie</em> à Site Piscine, en ce moment.</h2>
+          </div>
+        </div>
+        <div className="news-track">
+          {items.map((n, i) => (
+            <article className="news-card reveal" key={i}>
+              <div className="news-img">
+                <div className="ph"><span className="ph-tag">{n.tag}</span></div>
+                <span className="news-cat">{n.cat}</span>
+              </div>
+              <div className="news-body">
+                <div className="news-meta">{n.date}</div>
+                <h3>{n.title}</h3>
+                <p>{n.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+window.NageoPart2 = { Activites, Detente, HorairesTarifs, News };
+
+// SITE PISCINE — Sections part 3: Témoignages, Contact, FAQ, Final CTA, Footer
+const { useState: useState3 } = React;
+const Ic3 = window.NageoPart1.Ic;
+
+// ===== Témoignages =====
+function Testimonials() {
+  const items = [
+    { stars: 5, quote: "Mes enfants adorent les cours du mercredi. Les maîtres-nageurs sont patients, l'eau est tempérée — on en sort détendu.", name: "Sophie M.", role: "Parent, abonné depuis 2 ans", initials: "SM" },
+    { stars: 5, quote: "L'aquabike a changé ma routine. Quarante minutes ici valent une heure en salle, et la peau ressort lisse.", name: "Thomas M.", role: "Habitué Aquabike", initials: "TM" },
+    { stars: 5, quote: "Le sauna après deux longueurs, c'est mon rituel du dimanche. Une bulle dans la semaine, je n'imaginais pas trouver ça à Aqua-Ville.", name: "François D.", role: "Pass trimestriel", initials: "FD" },
+  ];
+  return (
+    <section className="testimonials">
+      <div className="container">
+        <div className="section-head reveal">
+          <div>
+            <div className="eyebrow dark" style={{marginBottom: 16}}>Ils parlent de nous</div>
+            <h2>Des habitués, <em style={{color: 'var(--cyan)', fontStyle: 'italic'}}>pas par hasard</em>.</h2>
+          </div>
+        </div>
+        <div className="testi-grid">
+          {items.map((t, i) => (
+            <div className="testi-card reveal" key={i}>
+              <div className="testi-stars">
+                {Array.from({length: t.stars}).map((_, j) => (
+                  <svg key={j} width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                ))}
+              </div>
+              <p className="testi-quote">"{t.quote}"</p>
+              <div className="testi-author">
+                <div className="testi-avatar">{t.initials}</div>
+                <div>
+                  <div className="testi-name">{t.name}</div>
+                  <div className="testi-role">{t.role}</div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ===== Contact + Map =====
+function Contact() {
+  return (
+    <section className="contact" id="contact">
+      <div className="container">
+        <div className="section-head reveal">
+          <div>
+            <div className="eyebrow dark" style={{marginBottom: 16}}>Infos pratiques · Contact</div>
+            <h2>12 avenue des Sources. <em style={{color: 'var(--cyan)', fontStyle: 'italic'}}>On vous attend.</em></h2>
+          </div>
+        </div>
+        <div className="contact-grid">
+          <div className="map reveal">
+            <svg className="map-svg" viewBox="0 0 600 540" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(10,46,79,0.07)" strokeWidth="1"/>
+                </pattern>
+              </defs>
+              <rect width="600" height="540" fill="#dceaf0"/>
+              <rect width="600" height="540" fill="url(#grid)"/>
+              {/* River Aube */}
+              <path d="M -20 380 Q 120 340, 240 360 T 480 320 Q 560 300, 640 280" fill="none" stroke="#4FC3F7" strokeWidth="32" opacity="0.5" strokeLinecap="round"/>
+              <path d="M -20 380 Q 120 340, 240 360 T 480 320 Q 560 300, 640 280" fill="none" stroke="#00B4D8" strokeWidth="20" opacity="0.4" strokeLinecap="round"/>
+              {/* Streets */}
+              <path d="M 0 200 L 600 240" stroke="white" strokeWidth="6"/>
+              <path d="M 240 0 L 320 540" stroke="white" strokeWidth="8"/>
+              <path d="M 0 100 L 600 130" stroke="white" strokeWidth="4"/>
+              <path d="M 100 0 L 140 540" stroke="white" strokeWidth="4"/>
+              <path d="M 420 0 L 460 540" stroke="white" strokeWidth="4"/>
+              <path d="M 0 460 L 600 480" stroke="white" strokeWidth="4"/>
+              {/* Building blocks */}
+              {[[40,40,80,50],[140,30,80,60],[260,60,140,40],[440,40,120,60],[40,140,80,40],[440,160,120,30],[40,260,80,80],[160,260,60,80],[360,260,80,40],[360,310,80,30],[480,260,80,90],[20,490,80,40],[180,490,60,40],[480,490,100,40]].map((b, i) => (
+                <rect key={i} x={b[0]} y={b[1]} width={b[2]} height={b[3]} fill="rgba(10,46,79,0.18)" rx="2"/>
+              ))}
+              {/* Park */}
+              <rect x="380" y="420" width="180" height="60" fill="rgba(76,175,80,0.2)" rx="6"/>
+              <text x="408" y="455" fontSize="11" fill="rgba(10,46,79,0.6)" fontFamily="monospace">PARC DU CHÂTEAU</text>
+              <text x="20" y="20" fontSize="10" fill="rgba(10,46,79,0.5)" fontFamily="monospace">ARCIS-SUR-AUBE</text>
+              <text x="0" y="375" fontSize="10" fill="rgba(10,46,79,0.6)" fontFamily="monospace" transform="rotate(-3 0 375)">↓ L'AUBE</text>
+            </svg>
+            <div className="map-marker">
+              <div className="ripple"></div>
+              <div className="pin">
+                <Ic3 name="waves" size={20} />
+              </div>
+            </div>
+            <div className="map-card">
+              <strong>Site Piscine · Complexe aquatique</strong>
+              <span>12 avenue des Sources · 00100 Aqua-Ville</span>
+            </div>
+          </div>
+          <div className="contact-info reveal">
+            <a className="info-row" href="tel:0123456789">
+              <div className="info-icon"><Ic3 name="phone" size={18} /></div>
+              <div className="info-text">
+                <div className="info-text-label">Téléphone</div>
+                <div className="info-text-value">01 23 45 67 89</div>
+              </div>
+              <Ic3 name="arrow" size={16} />
+            </a>
+            <a className="info-row" href="https://maps.google.com" target="_blank" rel="noopener">
+              <div className="info-icon"><Ic3 name="mapPin" size={18} /></div>
+              <div className="info-text">
+                <div className="info-text-label">Adresse</div>
+                <div className="info-text-value">12 avenue des Sources · 00100 Aqua-Ville</div>
+              </div>
+              <Ic3 name="arrow" size={16} />
+            </a>
+            <a className="info-row" href="mailto:contact@complexe-exemple.fr">
+              <div className="info-icon"><Ic3 name="mail" size={18} /></div>
+              <div className="info-text">
+                <div className="info-text-label">E-mail</div>
+                <div className="info-text-value">contact@complexe-exemple.fr</div>
+              </div>
+              <Ic3 name="arrow" size={16} />
+            </a>
+            <div className="info-extras">
+              <div className="info-pill"><Ic3 name="parking" size={14} /> Parking gratuit</div>
+              <div className="info-pill"><Ic3 name="accessible" size={14} /> Accessible PMR</div>
+              <div className="info-pill"><Ic3 name="clock" size={14} /> Ouvert 7j/7</div>
+            </div>
+            <div className="socials">
+              <a href="#" className="social-btn" aria-label="Facebook"><Ic3 name="facebook" size={18} /></a>
+              <a href="#" className="social-btn" aria-label="Instagram"><Ic3 name="instagram" size={18} /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ===== FAQ =====
+function FAQ() {
+  const [open, setOpen] = useState3(0);
+  const faqs = [
+    { q: "Quelle tenue est obligatoire ?", a: "Maillot de bain ajusté obligatoire pour tous (les shorts longs et les caleçons type bermuda ne sont pas autorisés). Bonnet de bain conseillé. Vestiaires individuels et casiers à disposition." },
+    { q: "Jusqu'à quel âge un enfant doit-il être accompagné ?", a: "Les enfants de moins de 8 ans doivent être accompagnés dans l'eau par un adulte (un adulte pour deux enfants maximum). À partir de 8 ans, l'accompagnement reste recommandé pour les non-nageurs." },
+    { q: "Comment accéder à l'espace détente ?", a: "L'accès au sauna et au hammam se fait via un pass dédié (9,50€) ou un carnet 10 entrées (80€). Réservé aux 16 ans et plus. Serviette et claquettes obligatoires." },
+    { q: "Que se passe-t-il les jours fériés ?", a: "Site Piscine applique généralement les horaires du dimanche les jours fériés (9h — 13h). Fermetures exceptionnelles : 25 décembre, 1er janvier. Les changements sont communiqués sur Facebook et à l'accueil." },
+    { q: "Peut-on annuler un cours réservé ?", a: "Annulation gratuite jusqu'à 24h avant le cours. Au-delà, le cours est décompté du carnet. Contactez-nous par téléphone pour toute modification." },
+    { q: "Acceptez-vous les groupes scolaires et associations ?", a: "Oui, nous accueillons régulièrement écoles, centres de loisirs et associations sportives. Tarifs spécifiques sur devis. Contactez-nous par e-mail à contact@complexe-exemple.fr." },
+  ];
+  return (
+    <section className="faq">
+      <div className="container-narrow">
+        <div className="section-head reveal" style={{justifyContent: 'center', textAlign: 'center'}}>
+          <div style={{margin: '0 auto'}}>
+            <div className="eyebrow dark" style={{marginBottom: 16}}>Règles & questions fréquentes</div>
+            <h2>Tout ce qu'il faut savoir <em style={{color: 'var(--cyan)', fontStyle: 'italic'}}>avant de plonger</em>.</h2>
+          </div>
+        </div>
+        <div className="faq-list reveal">
+          {faqs.map((f, i) => (
+            <div className={`faq-item ${open === i ? 'open' : ''}`} key={i}>
+              <button className="faq-q" onClick={() => setOpen(open === i ? -1 : i)}>
+                {f.q}
+                <span className="chev"><Ic3 name="chevron" size={20} /></span>
+              </button>
+              <div className="faq-a">{f.a}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ===== Final CTA =====
+function FinalCTA() {
+  return (
+    <section className="final-cta">
+      <div className="final-cta-bg">
+        <div style={{position: 'absolute', inset: 0}}>
+          <window.NageoPart1.Bubbles count={24} />
+        </div>
+        <div className="caustic"></div>
+      </div>
+      <div className="container">
+        <div className="reveal">
+          <h2>Prêt à plonger ?</h2>
+          <p>Rejoignez la communauté et trouvez votre rythme — entre l'eau, l'effort et le souffle.</p>
+          <div className="hero-ctas">
+            <a href="tel:0123456789" className="btn btn-primary">
+              <Ic3 name="phone" size={16} /> Nous appeler
+            </a>
+            <a href="#horaires" className="btn btn-ghost">Voir le planning</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ===== Footer =====
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div>
+            <div className="footer-logo">
+              <span style={{width: 10, height: 10, background: 'var(--cyan)', borderRadius: '50%', display: 'inline-block'}}></span>
+              Site Piscine
+            </div>
+            <p className="footer-tagline">
+              Le complexe aquatique d'Aqua-Ville. Nager, bouger, se ressourcer — 7 jours sur 7.
+            </p>
+            <div className="socials">
+              <a href="#" className="social-btn" aria-label="Facebook"><Ic3 name="facebook" size={18} /></a>
+              <a href="#" className="social-btn" aria-label="Instagram"><Ic3 name="instagram" size={18} /></a>
+            </div>
+          </div>
+          <div className="footer-col">
+            <h5>Navigation</h5>
+            <ul>
+              <li><a href="#piliers">La Piscine</a></li>
+              <li><a href="#activites">Activités</a></li>
+              <li><a href="#horaires">Planning</a></li>
+              <li><a href="#horaires">Tarifs</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div className="footer-col">
+            <h5>Contact</h5>
+            <ul>
+              <li><a href="tel:0123456789">01 23 45 67 89</a></li>
+              <li><a href="mailto:contact@complexe-exemple.fr">contact@complexe-exemple.fr</a></li>
+              <li>12 avenue des Sources</li>
+              <li>10700 Aqua-Ville</li>
+              <li style={{color: 'var(--cyan)', marginTop: 8}}>Aujourd'hui · 14h30 — 18h00</li>
+            </ul>
+          </div>
+          <div className="footer-col">
+            <h5>Newsletter</h5>
+            <p style={{fontSize: 13, marginBottom: 12, color: 'rgba(255,255,255,0.6)'}}>
+              Stages, événements, créneaux exclusifs — une fois par mois, jamais plus.
+            </p>
+            <form className="newsletter-input" onSubmit={(e) => { e.preventDefault(); alert('Merci !'); }}>
+              <input type="email" placeholder="votre@email.fr" required />
+              <button type="submit">→</button>
+            </form>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <div>© Site Piscine 2026 — Tous droits réservés</div>
+          <div className="footer-bottom-links">
+            <a href="#">Mentions légales</a>
+            <a href="#">CGU</a>
+            <a href="#">Politique de confidentialité</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+window.NageoPart3 = { Testimonials, Contact, FAQ, FinalCTA, Footer };
+
+
+function ScrollReveal() {
+  React.useEffect(() => {
+    const els = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    els.forEach(el => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
+  return null;
+}
+
+function App() {
+  const { Navbar, Hero, Stats, Pillars, Ecole } = window.NageoPart1;
+  const { Activites, Detente, HorairesTarifs, News } = window.NageoPart2;
+  const { Testimonials, Contact, FAQ, FinalCTA, Footer } = window.NageoPart3;
+  return (
+    <>
+      <ScrollReveal />
+      <Navbar />
+      <Hero />
+      <Stats />
+      <Pillars />
+      <Ecole />
+      <Activites />
+      <Detente />
+      <HorairesTarifs />
+      <News />
+      <Testimonials />
+      <Contact />
+      <FAQ />
+      <FinalCTA />
+      <Footer />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
